@@ -87,8 +87,7 @@ static ValueRef* {{ function.name }}Function(ExecutionStateRef* state, ValueRef*
         {% endif %}
     {% endfor %}
     {% if generate_exception.flag == true %}
-    COMPOSE_MESSAGE(msg, FAILED_TO_EXECUTE, "{{ fnname }}", "{{ name }}", SIGNATURE_NOT_FOUND);
-    THROW_EXCEPTION(msg);
+    throwBindingOperationError(state, "{{ name }}", "{{ fnname }}", SIGNATURE_NOT_FOUND, __MODULE__, __LINE__);
     {% endif %}
 }
 
